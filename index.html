@@ -109,10 +109,11 @@ const state={pages:[],chave:'',pdf:null};
 const MAXDIM=1800;
 
 /* ---------- configuração ---------- */
-$('mot').value=store.get('mot');$('dest').value=store.get('dest');
+const DEFAULT_DEST='kelvin.silva@grupoht.com.br'; /* provisório: trocar pela caixa de comprovantes quando existir */
+$('mot').value=store.get('mot');$('dest').value=store.get('dest')||DEFAULT_DEST;
 $('mot').addEventListener('input',e=>store.set('mot',e.target.value));
 $('dest').addEventListener('input',e=>store.set('dest',e.target.value));
-if(!store.get('mot')||!store.get('dest'))$('cfg').open=true;
+if(!store.get('mot'))$('cfg').open=true;
 
 /* ---------- chave de acesso ---------- */
 function dvChave(c43){let s=0,w=2;for(let i=42;i>=0;i--){s+=(+c43[i])*w;w=w===9?2:w+1}const r=s%11;return r<2?0:11-r}

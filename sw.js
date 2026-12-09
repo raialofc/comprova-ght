@@ -1,4 +1,4 @@
-const CACHE = 'comprova-v1';
+const CACHE = 'comprova-v2';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'vendor/jspdf.umd.min.js', 'vendor/zxing.min.js'];
 self.addEventListener('install', e => {
