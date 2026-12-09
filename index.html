@@ -4,49 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comprova GHT</title>
-<meta name="theme-color" content="#0b3d63">
+<meta name="theme-color" content="#1A1A1A">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f3f6f9;--card:#fff;--ink:#14212b;--mut:#5b6b78;--brand:#0b3d63;--acc:#1f8a4c;--warn:#b45309;--err:#b42318;--line:#d8e0e7}
+@font-face{font-family:"Red Hat Display";font-weight:500;font-display:swap;src:url(fonts/red-hat-display-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Display";font-weight:700;font-display:swap;src:url(fonts/red-hat-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Display";font-weight:800;font-display:swap;src:url(fonts/red-hat-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:400;font-display:swap;src:url(fonts/red-hat-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:600;font-display:swap;src:url(fonts/red-hat-text-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--or:#FBAB18;--or-d:#E19200;--gr:#5D5D59;--gf:#1A1A1A;
+--bg:#F4F4F2;--card:#fff;--ink:#1A1A1A;--mut:#5D5D59;--line:#DEDED9;--soft:#ECECE8;--h2:#5D5D59;
+--ok-bg:#DDF3F0;--ok:#0B6B63;--warn-bg:#FFF1CC;--warn:#7A4B00;--err-bg:#FDE4E1;--err:#B42318;--info-bg:#ECECE8;--info:#3F3F3C;--radius:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--card:#1E1E1D;--ink:#F2F2EF;--mut:#B4B4AE;--line:#34342F;--soft:#2A2A28;--h2:#FBAB18;
+--ok-bg:#0F3532;--ok:#7FE0D5;--warn-bg:#3D2C00;--warn:#FFD36B;--err-bg:#41120E;--err:#FF9B91;--info-bg:#2A2A28;--info:#D6D6D0}}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-header{background:var(--brand);color:#fff;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top))}
-header h1{margin:0;font-size:19px}
-header p{margin:2px 0 0;font-size:13px;opacity:.85}
-.proto{background:#fff3cd;color:#664d03;font-size:13px;padding:8px 16px;border-bottom:1px solid #f1e1a6}
-main{max-width:640px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.card h2{margin:0 0 8px;font-size:15px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em}
+body{margin:0;font:16px/1.5 "Red Hat Text",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,summary,button,.btn{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+header{position:relative;background:var(--gf) url(img/banner-caminhao.jpg) 100% 60%/auto 250%;color:#fff;padding:16px 16px 18px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:4px solid var(--or)}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.94) 0%,rgba(26,26,26,.78) 55%,rgba(26,26,26,.45) 100%)}
+.hd{position:relative;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hd img{width:112px;height:auto;flex:none}
+.hd h1{margin:0;font-size:22px;font-weight:800;line-height:1.1}
+.hd h1 span{color:var(--or)}
+.hd p{margin:3px 0 0;font-size:13px;opacity:.88}
+.proto{background:var(--warn-bg);color:var(--warn);font-size:13px;padding:8px 16px;border-bottom:1px solid var(--line)}
+main{max-width:640px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--h2);text-transform:uppercase;letter-spacing:.06em;padding-left:10px;border-left:4px solid var(--or)}
 label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
-input[type=text],input[type=email]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:16px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:13px 16px;font-size:16px;font-weight:600;background:var(--brand);color:#fff;cursor:pointer;width:100%}
-button.sec,.btn.sec{background:#e6edf3;color:var(--brand)}
-button.ok{background:var(--acc)}
-button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=email]{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--or)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;min-height:56px;padding:12px 16px;font-size:17px;font-weight:700;background:var(--or);color:var(--gf);cursor:pointer;width:100%;text-decoration:none}
+button:active,.btn:active{background:var(--or-d)}
+button.sec,.btn.sec{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+button.ok{background:var(--or);color:var(--gf)}
+button:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
-.pg{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafafa}
+.pg{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .pg canvas{width:100%;display:block}
-.pg .n{position:absolute;top:4px;left:4px;background:#000a;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}
-.pg .acts{display:flex}.pg .acts button{border-radius:0;padding:7px;font-size:13px;background:#e6edf3;color:var(--brand)}
-.pg .acts button+button{border-left:1px solid #fff}
-.msg{font-size:14px;margin-top:8px;padding:8px 10px;border-radius:8px}
-.msg.ok{background:#e7f6ec;color:#146c3a}.msg.warn{background:#fff3cd;color:#664d03}.msg.err{background:#fde8e6;color:var(--err)}.msg.info{background:#e6edf3;color:var(--brand)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin-top:8px}
+.pg .n{position:absolute;top:4px;left:4px;background:var(--gf);color:var(--or);font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px}
+.pg .acts{display:flex}.pg .acts button{border-radius:0;min-height:40px;padding:7px;font-size:15px;background:var(--soft);color:var(--ink);border:0}
+.pg .acts button+button{border-left:1px solid var(--line)}
+.msg{font-size:14px;margin-top:10px;padding:9px 12px;border-radius:12px;font-weight:600}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}.msg.warn{background:var(--warn-bg);color:var(--warn)}.msg.err{background:var(--err-bg);color:var(--err)}.msg.info{background:var(--info-bg);color:var(--info)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;margin-top:10px}
 .meta b{color:var(--mut);font-weight:500}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
-.chk input{width:20px;height:20px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.chk input{width:22px;height:22px}
 small{color:var(--mut)}
-code{background:#eef2f6;padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
-details summary{cursor:pointer;font-weight:600;color:var(--brand)}
+code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+footer{position:relative;margin-top:8px;background:var(--gf);color:#d9d9d4;text-align:center;font-size:13px;padding:26px 16px calc(26px + env(safe-area-inset-bottom));border-top:4px solid var(--or);overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:url(img/maquinas.jpg) center/cover;opacity:.16;mix-blend-mode:screen}
+footer>*{position:relative}
+footer img{width:120px;height:auto;display:block;margin:0 auto 8px}
+footer .tag{display:inline-block;background:var(--or);color:var(--gf);font-weight:700;font-size:12px;border-radius:999px;padding:3px 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Comprova GHT</h1>
-  <p>Escaneie a nota, gere o PDF e envie para a GHT</p>
+  <div class="hd">
+    <img src="img/logo-ght-claro.png" alt="GHT - Grupo Hidrau Torque" width="112" height="42">
+    <div>
+      <h1>Comprova <span>GHT</span></h1>
+      <p>Escaneie a nota, gere o PDF e envie para a GHT</p>
+    </div>
+  </div>
 </header>
 <div class="proto"><b>Protótipo:</b> use apenas notas fiscais fictícias. Não é um sistema aprovado para dados reais.</div>
 
@@ -95,8 +123,13 @@ details summary{cursor:pointer;font-weight:600;color:var(--brand)}
     </div>
   </section>
 
-  <p style="text-align:center"><button id="reset" class="sec" style="width:auto;padding:8px 14px;font-size:14px">Nova nota</button></p>
+  <p style="text-align:center"><button id="reset" class="sec" style="width:auto;min-height:44px;padding:8px 18px;font-size:15px">Nova nota</button></p>
 </main>
+<footer>
+  <img src="img/logo-ght-claro.png" alt="GHT" width="120" height="45">
+  <span class="tag">Desenvolvido internamente · GHT</span>
+  <div style="margin-top:8px;opacity:.8">Protótipo para testes com notas fictícias</div>
+</footer>
 
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/zxing.min.js"></script>

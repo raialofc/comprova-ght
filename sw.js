@@ -1,5 +1,8 @@
-const CACHE = 'comprova-v2';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
+const CACHE = 'comprova-v3';
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+  'icon-maskable-512.png', 'img/logo-ght-claro.png', 'img/banner-caminhao.jpg', 'img/maquinas.jpg',
+  'fonts/red-hat-display-latin-500-normal.woff2', 'fonts/red-hat-display-latin-700-normal.woff2', 'fonts/red-hat-display-latin-800-normal.woff2',
+  'fonts/red-hat-text-latin-400-normal.woff2', 'fonts/red-hat-text-latin-600-normal.woff2',
   'vendor/jspdf.umd.min.js', 'vendor/zxing.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
